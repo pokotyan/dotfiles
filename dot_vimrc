@@ -1,0 +1,90 @@
+" Ward off unexpected things that your distro might have made, as
+" well as sanely reset options when re-sourcing .vimrc
+set nocompatible
+set backspace=indent,eol,start
+set noswapfile
+set nobackup
+set nowritebackup
+set noautoindent
+set nosmartindent
+set hlsearch
+set virtualedit=block
+set encoding=utf-8
+
+" Set Dein base path (required)
+let s:dein_base = expand('~/.local/share/dein')
+
+" Set Dein source path (required)
+let s:dein_src = expand('~/.local/share/dein/repos/github.com/Shougo/dein.vim')
+
+" Set Dein runtime path (required)
+execute 'set runtimepath+=' . s:dein_src
+
+" Call Dein initialization (required)
+call dein#begin(s:dein_base)
+
+call dein#add(s:dein_src)
+
+" Your plugins go here:
+call dein#add('vim-airline/vim-airline')
+call dein#add('vim-airline/vim-airline-themes')
+call dein#add('ryanoasis/vim-devicons')
+call dein#add('nathanaelkane/vim-indent-guides')
+call dein#add('preservim/nerdtree')
+call dein#add('junegunn/fzf', { 'build': './install --all', 'merged': 0 })
+call dein#add('junegunn/fzf.vim', { 'depends': 'fzf' })
+call dein#add('terryma/vim-multiple-cursors')
+call dein#add('markonm/traces.vim')
+call dein#add('sheerun/vim-polyglot')
+call dein#add('github/copilot.vim')
+call dein#add('neoclide/coc.nvim', { 'merged': 0, 'rev': 'release' })
+
+" Finish Dein initialization (required)
+call dein#end()
+
+" Attempt to determine the type of a file based on its name and possibly its
+" contents. Use this to allow intelligent auto-indenting for each filetype,
+" and for plugins that are filetype specific.
+filetype indent plugin on
+
+" Enable syntax highlighting
+syntax enable
+
+" Uncomment if you want to install not-installed plugins on startup.
+if dein#check_install()
+ call dein#install()
+endif
+
+" Start NERDTree when Vim is started without file arguments.
+"autocmd StdinReadPre * let s:std_in=1
+"autocmd VimEnter * if argc() == 0 && !exists('s:std_in') | NERDTree | endif
+
+
+let g:indent_guides_enable_on_vim_startup = 1
+
+let g:airline#extensions#tabline#enabled = 1
+nmap <C-p> <Plug>AirlineSelectPrevTab
+nmap <C-n> <Plug>AirlineSelectNextTab
+let g:airline_theme = 'simple'               " テーマの指定
+
+" 置換コマンドを使いやすくする space押下で %s///g を展開
+cnoreabbrev <expr> s getcmdtype() .. getcmdline() ==# ':s' ? [getchar(), ''][1] .. "%s///g<Left><Left>" : 's'
+
+" o、Oで行を挿入した際にINSERTモードに入らないようにする
+nnoremap o o<Esc>
+nnoremap O O<Esc>
+
+" ヤンクした文字列をクリップボードにコピーする
+set clipboard+=unnamed
+
+" i<space>でWORD選択
+onoremap i<space> iW
+xnoremap i<space> iW
+
+" Visual コピー時にカーソル位置を保存
+xnoremap y mzy`z
+
+" Visual ペースト時にレジスタの変更を防止（連続ペーストをできるようにする）
+xnoremap p P
+
+" ここに他のおすすめ設定も載ってる https://zenn.dev/vim_jp/articles/43d021f461f3a4

@@ -1,0 +1,22 @@
+command_timeout = 3600
+
+[aws]
+disabled = true
+
+[gcloud]
+disabled = true
+
+[custom.aws]
+command = "aws sts get-caller-identity --output json | jq -r '\"\\(.Account):\\(.Arn | split(\"/\")[1])\"'"
+when = "command -v aws >/dev/null"
+format = "on [$symbol$output](bold yellow) "
+symbol = "🅰  "
+
+[custom.gcloud]
+command = "cat $HOME/.config/gcloud/active_config"
+when = "test -f $HOME/.config/gcloud/active_config"
+format = "on [$symbol$output](bold blue) "
+symbol = "🅖  "
+
+[time]
+disabled = false

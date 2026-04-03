@@ -1,0 +1,28 @@
+#[url "ssh://git@github.com/"]
+#    insteadOf = https://github.com/
+[alias]
+	graph = log --graph --date-order -C -M --pretty=format:\"%C(yellow)<%h>%Creset %ad %C(cyan)[%an]%Creset %Cgreen%d%Creset %s\" --all --date=short
+	g = log --graph -C -M --pretty=format:\"%C(yellow)<%h>%Creset %ad %C(cyan)[%an]%Creset %Cgreen%d%Creset %s\" --date=short
+	ac = !aicommits --type conventional
+	issue-template = !/usr/local/bin/gi
+
+[user]
+	name = {{ .git_username }}
+	email = {{ .email }}
+[rebase]
+	autosquash = true
+[core]
+	excludesfile = ~/.gitignore_global
+[pull]
+	rebase = false
+[push]
+	autoSetupRemote = true
+[ghq]
+	root = ~/workspace
+[delta]
+  side-by-side = true
+  line-numbers = true
+  syntax-theme = Dracula
+  navigate = true
+[init]
+	defaultBranch = main

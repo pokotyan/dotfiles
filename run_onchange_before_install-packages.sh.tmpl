@@ -1,0 +1,125 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+# Homebrew インストール（未インストールの場合）
+if ! command -v brew &>/dev/null; then
+  echo "Installing Homebrew..."
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
+# Brewfile からパッケージをインストール
+# Brewfile の内容が変わると run_onchange により自動的に再実行される
+echo "Running brew bundle..."
+brew bundle --no-lock --file=/dev/stdin <<EOF
+# Shell & Terminal
+brew "starship"
+brew "atuin"
+brew "zsh-completions"
+
+# Git
+brew "git"
+brew "git-delta"
+brew "gh"
+brew "ghq"
+
+# Version Management
+brew "asdf"
+
+# Search & Navigation
+brew "fzf"
+brew "zoxide"
+brew "ripgrep"
+
+# Networking
+brew "wget"
+brew "telnet"
+brew "socat"
+brew "hey"
+
+# Utilities
+brew "jq"
+brew "yq"
+brew "tree"
+brew "watch"
+brew "coreutils"
+brew "gnu-sed"
+brew "shellcheck"
+brew "shfmt"
+brew "gum"
+brew "bat"
+brew "nkf"
+brew "terminal-notifier"
+brew "ctop"
+brew "jnv"
+brew "csvq"
+brew "repomix"
+
+# Editor
+brew "vim"
+
+# Cloud & Infrastructure
+brew "awscli"
+brew "terragrunt"
+brew "tfenv"
+brew "tflint"
+brew "tfsec"
+brew "tfcmt"
+
+# Kubernetes
+brew "kubernetes-cli"
+brew "k9s"
+brew "kubectx"
+brew "stern"
+brew "skaffold"
+
+# Development
+brew "golangci-lint"
+brew "mockery"
+brew "grpcurl"
+brew "hadolint"
+
+# Security
+brew "mkcert"
+brew "oath-toolkit"
+brew "trivy"
+brew "pwgen"
+
+# Languages
+brew "uv"
+brew "rbenv"
+brew "ruby-build"
+
+# Datadog
+tap "datadog-labs/pack"
+brew "datadog-labs/pack/pup"
+
+# Casks
+cask "aerospace"
+cask "aws-vault"
+cask "orbstack"
+cask "ghostty"
+cask "google-chrome"
+cask "visual-studio-code"
+cask "raycast"
+cask "slack"
+cask "notion"
+cask "obsidian"
+cask "deepl"
+cask "clipy"
+cask "fork"
+cask "jetbrains-toolbox"
+EOF
+
+# asdf プラグイン追加（未追加の場合のみ）
+declare -a plugins=("golang" "java" "python" "nodejs")
+for plugin in "${plugins[@]}"; do
+  if ! asdf plugin list 2>/dev/null | grep -q "^${plugin}$"; then
+    echo "Adding asdf plugin: ${plugin}"
+    asdf plugin add "${plugin}" || true
+  fi
+done
+
+echo "Package installation complete."
+{{ end -}}

@@ -1,0 +1,27 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+# Dein (Vim プラグインマネージャ) インストール
+DEIN_DIR="$HOME/.local/share/dein"
+if [ ! -d "${DEIN_DIR}/repos/github.com/Shougo/dein.vim" ]; then
+  echo "Installing Dein..."
+  mkdir -p "${DEIN_DIR}"
+  curl -fsSL https://raw.githubusercontent.com/Shougo/dein-installer.vim/master/installer.sh | bash -s -- "${DEIN_DIR}"
+fi
+
+# asdf で .tool-versions の言語をインストール
+if command -v asdf &>/dev/null; then
+  echo "Installing tool versions via asdf..."
+  cd "$HOME"
+  asdf install || true
+fi
+
+# fzf キーバインド設定
+if [ -f "$(brew --prefix)/opt/fzf/install" ]; then
+  echo "Setting up fzf key bindings..."
+  "$(brew --prefix)/opt/fzf/install" --key-bindings --completion --no-update-rc --no-bash --no-fish
+fi
+
+echo "Post-setup complete."
+{{ end -}}

@@ -1,0 +1,5 @@
+README.md
+LICENSE
+docs/
+.gitignore
+dot_env.secrets.example
